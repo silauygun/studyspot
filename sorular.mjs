@@ -1,0 +1,23 @@
+// [cümle, beklenen ölçütler]. Yazılmayan ölçütler false/null beklenir.
+export const sorular = [
+  ["Bornova'da sessiz bir yer arıyorum", { ilce: 'Bornova', sessiz: true }],
+  ["Efeler'de akşam açık, prizi olan bir yer", { ilce: 'Efeler', gecAcik: true, priz: true }],
+  ["Kadıköy'de arkadaşlarımla grup çalışması yapacağız", { ilce: 'Kadıköy', grup: true }],
+  ['Çankaya kahve içip ders çalışabileceğim bir yer', { ilce: 'Çankaya', kafe: true }],
+  ["İzmir'de interneti iyi, sakin bir yer", { il: 'İzmir', wifi: true, sessiz: true }],
+  ["Beşiktaş'ta sabaha kadar çalışabileceğim bir yer", { ilce: 'Beşiktaş', gecAcik: true }],
+  ["Kuşadası'nda sessiz bir kütüphane", { ilce: 'Kuşadası', sessiz: true }],
+  ["Ankara'da ekip toplantısı için yer", { il: 'Ankara', grup: true }],
+  ["Antalya'da sessiz bir yer", { il: 'Antalya', sessiz: true }],
+  ['Laptopumun şarjı bitmek üzere, Konak civarındayım', { ilce: 'Konak', priz: true }],
+  ['Üç kişiyiz, Bornovada sunum hazırlayacağız', { ilce: 'Bornova', grup: true }],
+  ['Kalabalıkta hiç odaklanamıyorum, Efeler', { ilce: 'Efeler', sessiz: true }],
+  ["Kadıköy'de akşam 11'e kadar kalabileceğim bir yer", { ilce: 'Kadıköy', gecAcik: true }],
+  ['Sessiz olmasına gerek yok, Efelerde konuşarak çalışacağız', { ilce: 'Efeler', grup: true }],
+  ["Çankaya'da bilgisayarla uzun süre çalışacağım, fiş lazım", { ilce: 'Çankaya', priz: true }],
+  ["Konak'ta online derse gireceğim, bağlantı kopmasın", { ilce: 'Konak', wifi: true }],
+  ['Ders çalışırken bir şeyler atıştırmak istiyorum, Beşiktaş', { ilce: 'Beşiktaş', kafe: true }],
+  ["Aydın'da işten çıkınca gidebileceğim, 22.30'da hâlâ açık olan yer", { il: 'Aydın', gecAcik: true }],
+  ['Gürültüden bıktım, Kadıköyde çıt çıkmayan bir yer', { ilce: 'Kadıköy', sessiz: true }],
+  ['Boş yer olsun yeter', {}],
+];

@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StudySpot: kütüphane doluluğunu görüp yer ayırmayı amaçlayan bir öğrenci projesi, konsept tasarım.">
+    <title>StudySpot - Çalışma Alanını Keşfet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .floating-icons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .float-icon {
+            position: absolute;
+            opacity: 0.12;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .float-icon:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+            animation-duration: 15s;
+        }
+
+        .float-icon:nth-child(2) {
+            top: 20%;
+            right: 15%;
+            animation-delay: 2s;
+            animation-duration: 18s;
+        }
+
+        .float-icon:nth-child(3) {
+            bottom: 15%;
+            left: 20%;
+            animation-delay: 4s;
+            animation-duration: 20s;
+        }
+
+        .float-icon:nth-child(4) {
+            top: 60%;
+            right: 10%;
+            animation-delay: 1s;
+            animation-duration: 16s;
+        }
+
+        .float-icon:nth-child(5) {
+            bottom: 25%;
+            right: 25%;
+            animation-delay: 3s;
+            animation-duration: 19s;
+        }
+
+        .float-icon:nth-child(6) {
+            top: 40%;
+            left: 5%;
+            animation-delay: 5s;
+            animation-duration: 17s;
+        }
+
+        .float-icon:nth-child(7) {
+            top: 5%;
+            left: 50%;
+            animation-delay: 6s;
+            animation-duration: 21s;
+        }
+
+        .float-icon:nth-child(8) {
+            top: 70%;
+            left: 45%;
+            animation-delay: 2.5s;
+            animation-duration: 17s;
+        }
+
+        .float-icon:nth-child(9) {
+            bottom: 5%;
+            right: 5%;
+            animation-delay: 4.5s;
+            animation-duration: 19s;
+        }
+
+        .float-icon:nth-child(10) {
+            top: 35%;
+            right: 40%;
+            animation-delay: 1.5s;
+            animation-duration: 16s;
+        }
+
+        .float-icon:nth-child(11) {
+            bottom: 40%;
+            left: 15%;
+            animation-delay: 3.5s;
+            animation-duration: 18s;
+        }
+
+        .float-icon:nth-child(12) {
+            top: 15%;
+            right: 45%;
+            animation-delay: 5.5s;
+            animation-duration: 20s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(30px, -30px) rotate(5deg);
+            }
+            50% {
+                transform: translate(-20px, 20px) rotate(-5deg);
+            }
+            75% {
+                transform: translate(40px, 10px) rotate(3deg);
+            }
+        }
+
+        .section {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2d5016 0%, #5a9216 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(45, 80, 22, 0.4);
+        }
+
+        .section {
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-family: 'Outfit', sans-serif;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .mascot {
+            width: 55px;
+            height: 55px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .mascot:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .mascot svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero .mascot-large {
+            cursor: pointer;
+            transition: transform 0.5s ease;
+            position: relative;
+        }
+
+        .hero .mascot-large:hover {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .hero .mascot-large:active {
+            transform: scale(0.95);
+        }
+
+        .speech-bubble {
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            color: #2d5016;
+            padding: 0.8rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid white;
+        }
+
+        .speech-bubble.show {
+            opacity: 1;
+        }
+
+        .filter-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .filter-modal.active {
+            display: flex;
+        }
+
+        .filter-content {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s;
+            box-shadow: 0 20px 60px rgba(90, 146, 22, 0.3);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #2d5016;
+        }
+
+        .filter-group {
+            margin-bottom: 2rem;
+        }
+
+        .filter-group label {
+            display: block;
+            font-weight: 600;
+            color: #2d5016;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Outfit', sans-serif;
+            transition: border-color 0.3s;
+            background: white;
+        }
+
+        .filter-group select:focus {
+            outline: none;
+            border-color: #5a9216;
+            box-shadow: 0 0 0 3px rgba(90, 146, 22, 0.1);
+        }
+
+        .search-button {
+            background: linear-gradient(135deg, #5a9216 0%, #2d5016 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 8px 25px rgba(90, 146, 22, 0.3);
+        }
+
+        .search-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(90, 146, 22, 0.5);
+        }
+
+        .results-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .result-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #5a9216;
+            transition: all 0.3s;
+        }
+
+        .result-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(90, 146, 22, 0.2);
+        }
+
+        .result-title {
+            font-weight: 700;
+            color: #2d5016;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-info {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #2d5016 0%, #5a9216 100%);
+            color: white;
+            padding: 120px 2rem 80px;
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 200%; }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #2d5016;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 215, 0, 0.6);
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2d5016;
+            text-shadow: 0 2px 15px rgba(90, 146, 22, 0.2);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(90, 146, 22, 0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            border: 1px solid rgba(90, 146, 22, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(90, 146, 22, 0.25);
+            border-color: rgba(90, 146, 22, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .pricing-card:hover {
+            border-color: #5a9216;
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(90, 146, 22, 0.2);
+        }
+
+        .pricing-card.featured {
+            border-color: #5a9216;
+            background: linear-gradient(135deg, #5a921615 0%, #ffd70015 100%);
+            box-shadow: 0 10px 30px rgba(90, 146, 22, 0.25);
+        }
+
+        .price {
+            font-size: 2.5rem;
+            color: #2d5016;
+            font-weight: bold;
+            margin: 1rem 0;
+            text-shadow: 0 2px 10px rgba(90, 146, 22, 0.15);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+        }
+
+        .mission-box {
+            background: linear-gradient(135deg, #5a921615 0%, #ffd70015 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid #5a9216;
+            box-shadow: 0 8px 25px rgba(90, 146, 22, 0.15);
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .demo-section {
+            background: #f8f9fa;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .library-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 20px rgba(90, 146, 22, 0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(90, 146, 22, 0.1);
+        }
+
+        .library-card:hover {
+            box-shadow: 0 10px 30px rgba(90, 146, 22, 0.2);
+            transform: translateX(5px);
+            border-color: rgba(90, 146, 22, 0.3);
+        }
+
+        .availability {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .available {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            box-shadow: 0 4px 15px rgba(21, 87, 36, 0.2);
+        }
+
+        .busy {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            color: #856404;
+            box-shadow: 0 4px 15px rgba(133, 100, 4, 0.2);
+        }
+
+        .full {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+            box-shadow: 0 4px 15px rgba(114, 28, 36, 0.2);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #ara { scroll-margin-top: 70px; }
+        .ara-kutu { max-width: 760px; margin: 0 auto; }
+        .ara-form { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        .ara-form input { flex: 1 1 300px; min-width: 0; padding: 0.9rem 1.2rem; font: inherit; color: #2c3e50; background: #fff; border: 2px solid #7FB069; border-radius: 50px; }
+        .ara-form input:focus-visible { outline: 3px solid #FFD700; }
+        .ara-form button:disabled { opacity: 0.6; cursor: wait; }
+        .ara-ornekler { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+        .ara-ornekler button, .ara-elle { font: inherit; font-size: 0.9rem; padding: 0.4rem 0.9rem; color: #2d5016; background: #eef6e6; border: 1px solid #c5deb0; border-radius: 50px; cursor: pointer; }
+        .ara-elle { background: none; border: none; text-decoration: underline; }
+        .ara-durum { color: #4a5a4a; margin: 1rem 0; }
+        .ara-sonuc { background: #fff; border-left: 5px solid #7FB069; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); padding: 1.1rem 1.3rem; margin-bottom: 1rem; }
+        .ara-sonuc h3 { color: #2d5016; }
+        .ara-uyan { color: #2d5016; } .ara-eksik { color: #8a4b00; }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Yüzen Arka Plan İkonları -->
+    <div class="floating-icons">
+        <!-- Kitap İkonu 1 -->
+        <svg class="float-icon" width="180" height="180" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="25" width="60" height="50" rx="4" fill="#5a9216" opacity="0.6"/>
+            <path d="M 50 25 L 50 75" stroke="#2d5016" stroke-width="2"/>
+            <line x1="25" y1="35" x2="45" y2="35" stroke="#2d5016" stroke-width="1.5"/>
+            <line x1="25" y1="42" x2="45" y2="42" stroke="#2d5016" stroke-width="1.5"/>
+            <line x1="25" y1="49" x2="45" y2="49" stroke="#2d5016" stroke-width="1.5"/>
+            <line x1="55" y1="35" x2="75" y2="35" stroke="#2d5016" stroke-width="1.5"/>
+            <line x1="55" y1="42" x2="75" y2="42" stroke="#2d5016" stroke-width="1.5"/>
+            <line x1="55" y1="49" x2="75" y2="49" stroke="#2d5016" stroke-width="1.5"/>
+        </svg>
+
+        <!-- Konum Pini 1 -->
+        <svg class="float-icon" width="150" height="150" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 50 20 C 35 20 25 30 25 45 C 25 60 50 80 50 80 C 50 80 75 60 75 45 C 75 30 65 20 50 20 Z" 
+                  fill="#7FB069" stroke="#2d5016" stroke-width="2"/>
+            <circle cx="50" cy="45" r="8" fill="white"/>
+        </svg>
+
+        <!-- Mezuniyet Şapkası -->
+        <svg class="float-icon" width="170" height="170" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="35" y="45" width="30" height="6" rx="2" fill="#2d5016"/>
+            <path d="M 25 45 L 50 35 L 75 45 L 50 52 Z" fill="#2d5016"/>
+            <line x1="75" y1="45" x2="80" y2="52" stroke="#FFD700" stroke-width="2"/>
+            <circle cx="80" cy="54" r="2.5" fill="#FFD700"/>
+        </svg>
+
+        <!-- Saat İkonu -->
+        <svg class="float-icon" width="160" height="160" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="25" fill="none" stroke="#5a9216" stroke-width="3" opacity="0.7"/>
+            <line x1="50" y1="50" x2="50" y2="35" stroke="#2d5016" stroke-width="2.5"/>
+            <line x1="50" y1="50" x2="62" y2="50" stroke="#2d5016" stroke-width="2"/>
+            <circle cx="50" cy="50" r="3" fill="#2d5016"/>
+        </svg>
+
+        <!-- Yıldız İkonu -->
+        <svg class="float-icon" width="140" height="140" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 50 20 L 57 43 L 80 43 L 62 57 L 69 80 L 50 66 L 31 80 L 38 57 L 20 43 L 43 43 Z" 
+                  fill="#FFD700" stroke="#2d5016" stroke-width="1.5" opacity="0.6"/>
+        </svg>
+
+        <!-- WiFi İkonu -->
+        <svg class="float-icon" width="150" height="150" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 30 60 Q 50 40 70 60" fill="none" stroke="#5a9216" stroke-width="3" opacity="0.6"/>
+            <path d="M 35 65 Q 50 52 65 65" fill="none" stroke="#5a9216" stroke-width="3" opacity="0.6"/>
+            <path d="M 40 70 Q 50 63 60 70" fill="none" stroke="#5a9216" stroke-width="3" opacity="0.6"/>
+            <circle cx="50" cy="75" r="3" fill="#5a9216"/>
+        </svg>
+
+        <!-- Kitap İkonu 2 -->
+        <svg class="float-icon" width="190" height="190" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="25" y="30" width="50" height="40" rx="3" fill="#7FB069" opacity="0.6"/>
+            <path d="M 50 30 L 50 70" stroke="#2d5016" stroke-width="2"/>
+            <line x1="30" y1="38" x2="47" y2="38" stroke="white" stroke-width="1.5"/>
+            <line x1="30" y1="44" x2="47" y2="44" stroke="white" stroke-width="1.5"/>
+            <line x1="53" y1="38" x2="70" y2="38" stroke="white" stroke-width="1.5"/>
+            <line x1="53" y1="44" x2="70" y2="44" stroke="white" stroke-width="1.5"/>
+        </svg>
+
+        <!-- Konum Pini 2 -->
+        <svg class="float-icon" width="145" height="145" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 50 20 C 35 20 25 30 25 45 C 25 60 50 80 50 80 C 50 80 75 60 75 45 C 75 30 65 20 50 20 Z" 
+                  fill="#5a9216" stroke="#2d5016" stroke-width="2" opacity="0.7"/>
+            <circle cx="50" cy="45" r="10" fill="white"/>
+            <circle cx="50" cy="45" r="5" fill="#FFD700"/>
+        </svg>
+
+        <!-- Kahve Fincanı -->
+        <svg class="float-icon" width="155" height="155" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="40" width="30" height="35" rx="3" fill="#7FB069" opacity="0.6"/>
+            <path d="M 60 50 Q 70 50 70 58 Q 70 66 60 66" stroke="#2d5016" stroke-width="2" fill="none"/>
+            <line x1="35" y1="30" x2="35" y2="38" stroke="#2d5016" stroke-width="2" stroke-linecap="round"/>
+            <line x1="45" y1="28" x2="45" y2="38" stroke="#2d5016" stroke-width="2" stroke-linecap="round"/>
+            <line x1="55" y1="30" x2="55" y2="38" stroke="#2d5016" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Ampul -->
+        <svg class="float-icon" width="165" height="165" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="45" r="15" fill="#FFD700" opacity="0.6"/>
+            <rect x="45" y="60" width="10" height="12" rx="2" fill="#2d5016" opacity="0.5"/>
+            <line x1="50" y1="20" x2="50" y2="28" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/>
+            <line x1="70" y1="30" x2="64" y2="36" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/>
+            <line x1="30" y1="30" x2="36" y2="36" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Yıldız 2 -->
+        <svg class="float-icon" width="135" height="135" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 50 25 L 55 42 L 72 42 L 58 52 L 63 69 L 50 59 L 37 69 L 42 52 L 28 42 L 45 42 Z" 
+                  fill="#7FB069" stroke="#2d5016" stroke-width="1.5" opacity="0.6"/>
+        </svg>
+
+        <!-- Kitap Yığını -->
+        <svg class="float-icon" width="175" height="175" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="25" y="50" width="50" height="8" rx="2" fill="#5a9216" opacity="0.6"/>
+            <rect x="27" y="42" width="46" height="8" rx="2" fill="#7FB069" opacity="0.6"/>
+            <rect x="29" y="34" width="42" height="8" rx="2" fill="#2d5016" opacity="0.4"/>
+        </svg>
+    </div>
+
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="mascot">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Dalgalar -->
+                        <ellipse cx="100" cy="160" rx="70" ry="12" fill="#7FB069" opacity="0.3"/>
+                        <ellipse cx="100" cy="165" rx="55" ry="9" fill="#7FB069" opacity="0.2"/>
+                        
+                        <!-- Kitap -->
+                        <rect x="40" y="110" width="120" height="80" rx="8" fill="#FFF8DC" stroke="#2d5016" stroke-width="3"/>
+                        <path d="M 100 110 L 100 190" stroke="#2d5016" stroke-width="3"/>
+                        <line x1="50" y1="125" x2="90" y2="125" stroke="#7FB069" stroke-width="2"/>
+                        <line x1="50" y1="135" x2="90" y2="135" stroke="#7FB069" stroke-width="2"/>
+                        <line x1="50" y1="145" x2="90" y2="145" stroke="#7FB069" stroke-width="2"/>
+                        <line x1="110" y1="125" x2="150" y2="125" stroke="#7FB069" stroke-width="2"/>
+                        <line x1="110" y1="135" x2="150" y2="135" stroke="#7FB069" stroke-width="2"/>
+                        <line x1="110" y1="145" x2="150" y2="145" stroke="#7FB069" stroke-width="2"/>
+                        
+                        <!-- Konum Pini Gövdesi -->
+                        <path d="M 100 40 C 80 40 65 55 65 75 C 65 95 100 130 100 130 C 100 130 135 95 135 75 C 135 55 120 40 100 40 Z" 
+                              fill="#7FB069" stroke="#2d5016" stroke-width="3"/>
+                        
+                        <!-- Yüz Arka Planı -->
+                        <circle cx="100" cy="75" r="22" fill="white"/>
+                        
+                        <!-- Gözlük Çerçevesi -->
+                        <circle cx="92" cy="72" r="8" fill="white" stroke="#2d5016" stroke-width="2.5"/>
+                        <circle cx="108" cy="72" r="8" fill="white" stroke="#2d5016" stroke-width="2.5"/>
+                        <line x1="100" y1="72" x2="100" y2="72" stroke="#2d5016" stroke-width="2.5"/>
+                        <path d="M 84 72 L 80 70" stroke="#2d5016" stroke-width="2" fill="none"/>
+                        <path d="M 116 72 L 120 70" stroke="#2d5016" stroke-width="2" fill="none"/>
+                        
+                        <!-- Gözler -->
+                        <circle cx="92" cy="72" r="4" fill="#2d5016"/>
+                        <circle cx="108" cy="72" r="4" fill="#2d5016"/>
+                        <circle cx="93" cy="71" r="1.5" fill="white"/>
+                        <circle cx="109" cy="71" r="1.5" fill="white"/>
+                        
+                        <!-- Gülümseme -->
+                        <path d="M 92 80 Q 100 85 108 80" stroke="#2d5016" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        
+                        <!-- Mezuniyet Şapkası -->
+                        <rect x="82" y="50" width="36" height="8" rx="2" fill="#2d5016"/>
+                        <path d="M 75 50 L 100 42 L 125 50 L 100 55 Z" fill="#2d5016"/>
+                        
+                        <!-- Püskül -->
+                        <line x1="125" y1="50" x2="132" y2="58" stroke="#FFD700" stroke-width="2"/>
+                        <circle cx="132" cy="60" r="3" fill="#FFD700"/>
+                        
+                        <!-- Yıldızlar -->
+                        <circle cx="140" cy="65" r="2" fill="#FFD700"/>
+                        <circle cx="60" cy="70" r="2" fill="#FFD700"/>
+                        <circle cx="145" cy="90" r="1.5" fill="#7FB069"/>
+                        <circle cx="55" cy="95" r="1.5" fill="#7FB069"/>
+                    </svg>
+                </div>
+                <span>StudySpot</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#anasayfa">Ana Sayfa</a></li>
+                <li><a href="#ozellikler">Özellikler</a></li>
+                <li><a href="#hakkimizda">Hakkımızda</a></li>
+                <li><a href="#fiyatlar">Fiyatlar</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero" id="anasayfa">
+        <div style="display: flex; justify-content: center; margin-bottom: 2rem; position: relative;">
+            <div class="mascot-large" onclick="showSpeech()" style="cursor: pointer;">
+                <svg width="180" height="180" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Dalgalar -->
+                    <ellipse cx="100" cy="160" rx="70" ry="12" fill="#7FB069" opacity="0.3"/>
+                    <ellipse cx="100" cy="165" rx="55" ry="9" fill="#7FB069" opacity="0.2"/>
+                    
+                    <!-- Kitap -->
+                    <rect x="40" y="110" width="120" height="80" rx="8" fill="#FFF8DC" stroke="#2d5016" stroke-width="3"/>
+                    <path d="M 100 110 L 100 190" stroke="#2d5016" stroke-width="3"/>
+                    <line x1="50" y1="125" x2="90" y2="125" stroke="#7FB069" stroke-width="2"/>
+                    <line x1="50" y1="135" x2="90" y2="135" stroke="#7FB069" stroke-width="2"/>
+                    <line x1="50" y1="145" x2="90" y2="145" stroke="#7FB069" stroke-width="2"/>
+                    <line x1="110" y1="125" x2="150" y2="125" stroke="#7FB069" stroke-width="2"/>
+                    <line x1="110" y1="135" x2="150" y2="135" stroke="#7FB069" stroke-width="2"/>
+                    <line x1="110" y1="145" x2="150" y2="145" stroke="#7FB069" stroke-width="2"/>
+                    
+                    <!-- Konum Pini Gövdesi -->
+                    <path d="M 100 40 C 80 40 65 55 65 75 C 65 95 100 130 100 130 C 100 130 135 95 135 75 C 135 55 120 40 100 40 Z" 
+                          fill="#7FB069" stroke="#2d5016" stroke-width="3"/>
+                    
+                    <!-- Yüz Arka Planı -->
+                    <circle cx="100" cy="75" r="22" fill="white"/>
+                    
+                    <!-- Gözlük Çerçevesi -->
+                    <circle cx="92" cy="72" r="8" fill="white" stroke="#2d5016" stroke-width="2.5"/>
+                    <circle cx="108" cy="72" r="8" fill="white" stroke="#2d5016" stroke-width="2.5"/>
+                    <line x1="100" y1="72" x2="100" y2="72" stroke="#2d5016" stroke-width="2.5"/>
+                    <path d="M 84 72 L 80 70" stroke="#2d5016" stroke-width="2" fill="none"/>
+                    <path d="M 116 72 L 120 70" stroke="#2d5016" stroke-width="2" fill="none"/>
+                    
+                    <!-- Gözler -->
+                    <circle cx="92" cy="72" r="4" fill="#2d5016"/>
+                    <circle cx="108" cy="72" r="4" fill="#2d5016"/>
+                    <circle cx="93" cy="71" r="1.5" fill="white"/>
+                    <circle cx="109" cy="71" r="1.5" fill="white"/>
+                    
+                    <!-- Gülümseme -->
+                    <path d="M 92 80 Q 100 85 108 80" stroke="#2d5016" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    
+                    <!-- Mezuniyet Şapkası -->
+                    <rect x="82" y="50" width="36" height="8" rx="2" fill="#2d5016"/>
+                    <path d="M 75 50 L 100 42 L 125 50 L 100 55 Z" fill="#2d5016"/>
+                    
+                    <!-- Püskül -->
+                    <line x1="125" y1="50" x2="132" y2="58" stroke="#FFD700" stroke-width="2"/>
+                    <circle cx="132" cy="60" r="3" fill="#FFD700"/>
+                    
+                    <!-- Yıldızlar -->
+                    <circle cx="140" cy="65" r="2" fill="#FFD700"/>
+                    <circle cx="60" cy="70" r="2" fill="#FFD700"/>
+                    <circle cx="145" cy="90" r="1.5" fill="#FFD700"/>
+                    <circle cx="55" cy="95" r="1.5" fill="#FFD700"/>
+                </svg>
+                <div class="speech-bubble" id="speechBubble">
+                    Hadi nerede çalışacağımızı bulalım! 🎯
+                </div>
+            </div>
+        </div>
+        <h1>Çalışma Alanını Anında Bul</h1>
+        <p>"Akıllı Çalışma, Başarılı Gelecek"</p>
+        <button class="cta-button" onclick="document.getElementById('ara').scrollIntoView({ behavior: 'smooth' }); document.getElementById('soru').focus({ preventScroll: true })">Demoyu Dene</button>
+        <p style="display: table; margin: 1.5rem auto 0; padding: 0.4rem 1.1rem; font-size: 0.95rem; color: #fff; background: rgba(0,0,0,0.3); border-radius: 999px;">Öğrenci projesi · Konsept tasarım, veriler örnektir</p>
+    </section>
+
+    <section class="section" id="ara">
+        <h2>Nasıl Bir Yer Arıyorsun?</h2>
+        <div class="ara-kutu">
+            <p style="text-align: center; margin-bottom: 1.5rem;">Kendi cümlenle yaz, yapay zekâ isteğini anlayıp uygun yerleri sıralasın.</p>
+            <form class="ara-form" id="araForm">
+                <input id="soru" type="text" minlength="3" maxlength="200" required aria-label="Aradığın çalışma alanını yaz" placeholder="Bornova'da akşam açık, grupla çalışabileceğimiz bir yer">
+                <button class="cta-button" type="submit" id="araDugme">Bul</button>
+            </form>
+            <div class="ara-ornekler" id="ornekler">
+                <button type="button">Efeler'de sessiz, gece açık bir yer</button>
+                <button type="button">Kalabalıkta odaklanamıyorum, Kadıköy civarındayım</button>
+                <button type="button">Üç kişiyiz, Çankaya'da sunum hazırlayacağız</button>
+            </div>
+            <div class="ara-durum" id="araDurum" role="status"></div>
+            <div id="araSonuclar"></div>
+            <p style="text-align: center; font-size: 0.9rem;">Mekânlar ve doluluk değerleri örnektir. <button type="button" class="ara-elle" onclick="openModal()">İl ve ilçe seçerek ara</button></p>
+        </div>
+    </section>
+
+    <!-- Filtreleme Modal -->
+    <div class="filter-modal" id="filterModal">
+        <div class="filter-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <h2 style="color: #2d5016; text-align: center; margin-bottom: 2rem;">🔍 Çalışma Alanı Bul</h2>
+            
+            <div class="filter-group">
+                <label for="city">📍 İl Seçin</label>
+                <select id="city" onchange="updateDistricts()">
+                    <option value="">İl seçiniz...</option>
+                    <option value="istanbul">İstanbul</option>
+                    <option value="ankara">Ankara</option>
+                    <option value="izmir">İzmir</option>
+                    <option value="bursa">Bursa</option>
+                    <option value="antalya">Antalya</option>
+                    <option value="adana">Adana</option>
+                    <option value="konya">Konya</option>
+                    <option value="gaziantep">Gaziantep</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="district">🏘️ İlçe Seçin</label>
+                <select id="district" onchange="updateLibraries()">
+                    <option value="">Önce il seçiniz...</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="library">📚 Kütüphane Seçin (Opsiyonel)</label>
+                <select id="library">
+                    <option value="">Tüm kütüphaneler</option>
+                </select>
+            </div>
+
+            <button class="search-button" onclick="searchLibraries()">🔎 Ara ve Bul</button>
+
+            <div class="results-section" id="results" style="display: none;">
+                <h3 style="color: #2d5016; margin-bottom: 1rem;">Bulunan Kütüphaneler (örnek veri):</h3>
+                <div id="resultsContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" id="ozellikler">
+        <h2>Özelliklerimiz</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📍</div>
+                <h3>Konum Bazlı Arama</h3>
+                <p>Size en yakın kütüphaneleri bulun ve filtreleyerek seçin.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⏰</div>
+                <h3>Doluluk Oranı</h3>
+                <p>Kütüphaneye gitmeden önce ne kadar dolu olduğunu görün.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3>Rezervasyon Sistemi</h3>
+                <p>Önceden yer ayırın, zamanınızı boşa harcamayın.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h3>Kullanıcı Değerlendirmeleri</h3>
+                <p>Diğer kullanıcıların deneyimlerinden faydalanın.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌡️</div>
+                <h3>Ortam Bilgisi</h3>
+                <p>Ses seviyesi, sıcaklık, WiFi hızı gibi detayları öğrenin.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Çalışma İstatistikleri</h3>
+                <p>Kendi çalışma alışkanlıklarınızı takip edin ve geliştirin.</p>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3 style="text-align: center; margin-bottom: 2rem;">Yakınınızdaki Kütüphaneler (örnek veri)</h3>
+            <div class="library-card">
+                <div>
+                    <h4>Milli Kütüphane - Merkez Kampüs</h4>
+                    <p>📍 1.2 km • WiFi ⚡ Klima ❄️ Sessiz Alan 🤫</p>
+                </div>
+                <span class="availability available">%68 dolu · 78 boş yer</span>
+            </div>
+            <div class="library-card">
+                <div>
+                    <h4>Şehir Kütüphanesi</h4>
+                    <p>📍 2.5 km • WiFi ⚡ Kafeterya ☕ Grup Çalışma 👥</p>
+                </div>
+                <span class="availability busy">%85 dolu · 25 boş yer</span>
+            </div>
+            <div class="library-card">
+                <div>
+                    <h4>Üniversite Merkez Kütüphane</h4>
+                    <p>📍 3.1 km • WiFi ⚡ 24/7 🌙 Sessiz Alan 🤫</p>
+                </div>
+                <span class="availability full">%100 dolu · 0 boş yer</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="hakkimizda">
+        <h2>Hakkımızda</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>📘 Vizyonumuz</h3>
+                <p>Türkiye'nin her yerinde öğrencilerin ve çalışanların en verimli çalışma ortamına kolayca ulaşabildiği bir ekosistem oluşturmak.</p>
+                
+                <h3 style="margin-top: 2rem;">🎯 Misyonumuz</h3>
+                <p>Teknoloji ile eğitimi birleştirerek, her bireyin çalışma deneyimini optimize etmek ve zaman kaybını minimuma indirmek.</p>
+                
+                <h3 style="margin-top: 2rem;">💼 Projenin Hedefleri</h3>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>Boş yer ararken kaybedilen zamanı azaltmak</li>
+                    <li>Kütüphanelerin yoğun saatlerini görünür kılmak</li>
+                    <li>Önceden yer ayırmayı kolaylaştırmak</li>
+                    <li>İhtiyacını kendi cümlenle anlatarak yer bulabilmek</li>
+                </ul>
+            </div>
+            <div class="mission-box">
+                <h3>🚀 Uygulansa Hangi İşler Gerekir?</h3>
+                <p><strong>Ürün Geliştirme:</strong> Kullanıcı deneyimini sürekli iyileştirmek ve yeni özellikler eklemek.</p>
+                <p style="margin-top: 1rem;"><strong>Kütüphane İlişkileri:</strong> Daha fazla kütüphane ile işbirliği kurmak ve sisteme entegre etmek.</p>
+                <p style="margin-top: 1rem;"><strong>Müşteri Desteği:</strong> Kullanıcıların sorularını yanıtlamak.</p>
+                <p style="margin-top: 1rem;"><strong>Veri Analitiği:</strong> Kullanıcı davranışlarını analiz ederek hizmeti geliştirmek.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="fiyatlar">
+        <h2>Fiyatlandırma Modeli</h2>
+        <p style="text-align: center; margin-bottom: 2rem;">Örnek iş modeli. Satışta olan bir ürün yoktur.</p>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Ücretsiz</h3>
+                <div class="price">₺0</div>
+                <p>Temel Özellikler</p>
+                <ul style="text-align: left; margin: 1.5rem;">
+                    <li>✓ Kütüphane arama</li>
+                    <li>✓ Doluluk bilgisi</li>
+                    <li>✓ Konum önerileri</li>
+                    <li>✗ Rezervasyon</li>
+                    <li>✗ Reklamsız deneyim</li>
+                </ul>
+            </div>
+            
+            <div class="pricing-card featured">
+                <h3>Premium</h3>
+                <div class="price">₺29,90<span style="font-size: 1rem;">/ay</span></div>
+                <p>Tam Deneyim</p>
+                <ul style="text-align: left; margin: 1.5rem;">
+                    <li>✓ Tüm ücretsiz özellikler</li>
+                    <li>✓ Masa rezervasyonu</li>
+                    <li>✓ Reklamsız deneyim</li>
+                    <li>✓ Öncelikli destek</li>
+                    <li>✓ İstatistikler ve raporlar</li>
+                </ul>
+            </div>
+            
+            <div class="pricing-card">
+                <h3>Öğrenci</h3>
+                <div class="price">₺14,95<span style="font-size: 1rem;">/ay</span></div>
+                <p>Öğrencilere Özel</p>
+                <ul style="text-align: left; margin: 1.5rem;">
+                    <li>✓ Tüm premium özellikler</li>
+                    <li>✓ %50 indirim</li>
+                    <li>✓ Öğrenci topluluğu</li>
+                    <li>✓ Özel etkinlikler</li>
+                    <li>✓ Eğitim materyalleri</li>
+                </ul>
+            </div>
+            
+            <div class="pricing-card">
+                <h3>Kurumsal</h3>
+                <div class="price">Özel Teklif</div>
+                <p>Kütüphaneler İçin</p>
+                <ul style="text-align: left; margin: 1.5rem;">
+                    <li>✓ Kurumsal panel</li>
+                    <li>✓ Detaylı analitik</li>
+                    <li>✓ Özel entegrasyon</li>
+                    <li>✓ Yönetim araçları</li>
+                    <li>✓ Teknik destek</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="iletisim" style="background: #f8f9fa; border-radius: 15px;">
+        <h2>İletişim</h2>
+        <div style="text-align: center;">
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Bu proje Sıla Uygun tarafından hazırlanmış bir konsept çalışmadır.</p>
+            <a class="cta-button" style="display: inline-block; text-decoration: none;" href="https://github.com/silauygun" target="_blank" rel="noopener">GitHub Profilim</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 StudySpot · Öğrenci projesi, konsept tasarım</p>
+        <p style="margin-top: 0.5rem;">Akıllı Çalışma, Başarılı Gelecek 📚</p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Maskot konuşma balonu
+        let speechTimeout;
+        function showSpeech() {
+            const bubble = document.getElementById('speechBubble');
+            bubble.classList.add('show');
+            
+            clearTimeout(speechTimeout);
+            speechTimeout = setTimeout(() => {
+                bubble.classList.remove('show');
+                // 1 saniye sonra modal aç
+                setTimeout(() => {
+                    document.getElementById('filterModal').classList.add('active');
+                }, 1000);
+            }, 2000);
+        }
+
+        // Modal kontrolü
+        function openModal() {
+            document.getElementById('filterModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('filterModal').classList.remove('active');
+        }
+
+        // İl-İlçe veritabanı
+        const districts = {
+            istanbul: ['Kadıköy', 'Beşiktaş', 'Şişli', 'Beyoğlu', 'Üsküdar', 'Fatih', 'Bakırköy'],
+            ankara: ['Çankaya', 'Keçiören', 'Yenimahalle', 'Mamak', 'Etimesgut', 'Altındağ'],
+            izmir: ['Konak', 'Karşıyaka', 'Bornova', 'Buca', 'Çiğli', 'Balçova'],
+            bursa: ['Osmangazi', 'Nilüfer', 'Yıldırım', 'Mudanya', 'Gemlik'],
+            antalya: ['Muratpaşa', 'Kepez', 'Konyaaltı', 'Alanya', 'Manavgat'],
+            adana: ['Seyhan', 'Yüreğir', 'Çukurova', 'Sarıçam'],
+            konya: ['Meram', 'Selçuklu', 'Karatay', 'Ereğli'],
+            gaziantep: ['Şahinbey', 'Şehitkamil', 'Oğuzeli', 'Nizip']
+        };
+
+        const libraries = {
+            'istanbul-kadikoy': [
+                { name: 'Kadıköy Halk Kütüphanesi', availability: 'available', seats: 120, features: 'WiFi ⚡ Klima ❄️ Kafeterya ☕' },
+                { name: 'Moda Kütüphanesi', availability: 'busy', seats: 45, features: 'WiFi ⚡ Sessiz Alan 🤫' }
+            ],
+            'istanbul-besiktas': [
+                { name: 'Beşiktaş Üniversite Kütüphanesi', availability: 'available', seats: 200, features: 'WiFi ⚡ 24/7 🌙 Grup Çalışma 👥' }
+            ],
+            'ankara-cankaya': [
+                { name: 'Çankaya Millet Kütüphanesi', availability: 'busy', seats: 150, features: 'WiFi ⚡ Klima ❄️ Kafeterya ☕' },
+                { name: 'Kavaklıdere Kütüphanesi', availability: 'available', seats: 80, features: 'WiFi ⚡ Sessiz Alan 🤫' }
+            ],
+            'izmir-konak': [
+                { name: 'Konak Millet Kütüphanesi', availability: 'available', seats: 180, features: 'WiFi ⚡ Klima ❄️ Deniz Manzarası 🌊' }
+            ],
+            'izmir-bornova': [
+                { name: 'Ege Üniversitesi Merkez Kütüphane', availability: 'full', seats: 0, features: 'WiFi ⚡ Grup Çalışma 👥' }
+            ]
+        };
+
+        function updateDistricts() {
+            const city = document.getElementById('city').value;
+            const districtSelect = document.getElementById('district');
+            const librarySelect = document.getElementById('library');
+            
+            districtSelect.innerHTML = '<option value="">İlçe seçiniz...</option>';
+            librarySelect.innerHTML = '<option value="">Tüm kütüphaneler</option>';
+            
+            if (city && districts[city]) {
+                districts[city].forEach(district => {
+                    const option = document.createElement('option');
+                    option.value = district.toLowerCase().replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ğ/g, 'g');
+                    option.textContent = district;
+                    districtSelect.appendChild(option);
+                });
+            }
+        }
+
+        function updateLibraries() {
+            const city = document.getElementById('city').value;
+            const district = document.getElementById('district').value;
+            const librarySelect = document.getElementById('library');
+            
+            librarySelect.innerHTML = '<option value="">Tüm kütüphaneler</option>';
+            
+            const key = `${city}-${district}`;
+            if (libraries[key]) {
+                libraries[key].forEach((lib, index) => {
+                    const option = document.createElement('option');
+                    option.value = index;
+                    option.textContent = lib.name;
+                    librarySelect.appendChild(option);
+                });
+            }
+        }
+
+        function searchLibraries() {
+            const city = document.getElementById('city').value;
+            const district = document.getElementById('district').value;
+            const libraryIndex = document.getElementById('library').value;
+            const resultsSection = document.getElementById('results');
+            const resultsContainer = document.getElementById('resultsContainer');
+            
+            if (!city || !district) {
+                alert('Lütfen en az il ve ilçe seçiniz!');
+                return;
+            }
+            
+            const key = `${city}-${district}`;
+            let results = libraries[key] || [];
+            
+            if (libraryIndex !== '') {
+                results = [results[parseInt(libraryIndex)]];
+            }
+            
+            if (results.length === 0) {
+                resultsContainer.innerHTML = '<p style="text-align: center; color: #666;">Bu ilçe için örnek veri yok. Kadıköy, Beşiktaş, Çankaya, Konak veya Bornova ile deneyebilirsiniz.</p>';
+            } else {
+                resultsContainer.innerHTML = results.map(lib => {
+                    const availClass = lib.availability === 'available' ? 'available' : 
+                                      lib.availability === 'busy' ? 'busy' : 'full';
+                    const availText = lib.availability === 'available' ? `${lib.seats} Boş Yer` : 
+                                     lib.availability === 'busy' ? `${lib.seats} Yer Kaldı` : 
+                                     'Dolu';
+                    return `
+                        <div class="result-item">
+                            <div class="result-title">${lib.name}</div>
+                            <div class="result-info">${lib.features}</div>
+                            <div style="margin-top: 0.5rem;">
+                                <span class="availability ${availClass}">${availText}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            
+            resultsSection.style.display = 'block';
+            resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Yapay zekâ ile arama
+        const OLCUT_ADI = { sessiz: 'sessiz', grup: 'grup çalışması', gecAcik: 'geç saate kadar açık', priz: 'priz', wifi: 'WiFi', kafe: 'kafe' };
+        const eleman = (tur, metin, sinif) => {
+            const e = document.createElement(tur);
+            e.textContent = metin;
+            if (sinif) e.className = sinif;
+            return e;
+        };
+
+        async function yapayZekaIleAra(soru) {
+            const durum = document.getElementById('araDurum');
+            const kutu = document.getElementById('araSonuclar');
+            const dugme = document.getElementById('araDugme');
+            kutu.replaceChildren();
+            durum.textContent = 'Cümlen inceleniyor...';
+            dugme.disabled = true;
+            try {
+                const cevap = await fetch('/api/ara', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ soru })
+                });
+                const veri = await cevap.json();
+                if (!cevap.ok) throw new Error(veri.hata);
+                const o = veri.olcut;
+                const anlasilan = [o.ilce || o.il, ...Object.keys(OLCUT_ADI).filter(k => o[k]).map(k => OLCUT_ADI[k])].filter(Boolean);
+                const kim = veri.yontem === 'yapay-zeka' ? 'Yapay zekânın anladığı' : 'Yapay zekâya ulaşılamadı, anahtar kelimelerle anlaşılan';
+                durum.textContent = `${kim}: ${anlasilan.join(', ') || 'belirli bir ölçüt yok'}. ${veri.not || ''}`;
+                veri.sonuclar.forEach(m => {
+                    const kart = eleman('div', '', 'ara-sonuc');
+                    kart.append(
+                        eleman('h3', m.ad),
+                        eleman('p', `${m.ilce}, ${m.il} · %${m.doluluk} dolu · ${m.bos} boş yer · ${m.kapanis === 24 ? '24 saat açık' : `kapanış ${m.kapanis}.00`}`)
+                    );
+                    if (m.uyan.length) kart.append(eleman('p', `✓ ${m.uyan.join(', ')}`, 'ara-uyan'));
+                    if (m.eksik.length) kart.append(eleman('p', `Eksik: ${m.eksik.join(', ')}`, 'ara-eksik'));
+                    kutu.append(kart);
+                });
+            } catch (hata) {
+                durum.textContent = 'Arama şu an yapılamadı. Biraz sonra tekrar dene ya da aşağıdan il ve ilçe seçerek ara.';
+            } finally {
+                dugme.disabled = false;
+            }
+        }
+
+        document.getElementById('araForm').addEventListener('submit', e => {
+            e.preventDefault();
+            yapayZekaIleAra(document.getElementById('soru').value.trim());
+        });
+        document.getElementById('ornekler').addEventListener('click', e => {
+            if (e.target.tagName !== 'BUTTON') return;
+            document.getElementById('soru').value = e.target.textContent;
+            yapayZekaIleAra(e.target.textContent);
+        });
+
+        // Modal dışına tıklayınca kapat
+        document.getElementById('filterModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

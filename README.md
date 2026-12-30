@@ -7,8 +7,8 @@ Demo: https://studyspotfinal.netlify.app
 ## Nasıl çalışır?
 
 1. Kullanıcı bir cümle yazar: "Üç kişiyiz, Çankaya'da sunum hazırlayacağız."
-2. `netlify/functions/ara.mjs` cümleyi Gemini'ye gönderir. Gemini cümleyi ölçütlere çevirir: ilçe Çankaya, grup çalışması.
-3. Gelen cevap denetlenir, beklenmeyen değerler elenir (`src/arama.mjs`).
+2. `sunucu.mjs` cümleyi Gemini'ye gönderir. Gemini cümleyi ölçütlere çevirir: ilçe Çankaya, grup çalışması.
+3. Gelen cevap denetlenir, beklenmeyen değerler elenir (`arama.mjs`).
 4. Mekânlar bu ölçütlere göre sıralanır. Yapay zekâ mekân önermez, bu yüzden listede olmayan bir yer uyduramaz.
 5. Gemini'ye ulaşılamazsa anahtar kelime yöntemi devreye girer ve ekranda bu belirtilir.
 
