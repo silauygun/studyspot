@@ -1,0 +1,9 @@
+{
+  "name": "studyspot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/degerlendir.mjs kural",
+    "test:ai": "node test/degerlendir.mjs ai"
+  }
+}
